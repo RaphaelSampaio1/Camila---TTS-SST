@@ -1,0 +1,19 @@
+
+# Dependências do Chatbot Offline TTS/STT
+
+# LLM Local - Ollama
+requests>=2.31.0
+
+# Speech-to-Text - Faster Whisper
+faster-whisper>=0.10.0
+sounddevice>=0.4.6
+numpy>=1.24.0
+
+# Text-to-Speech - pyttsx3
+pyttsx3>=2.90
+
+# GUI - Tkinter (já vem com Python)
+# Tkinter é built-in no Python
+
+# Utilitários
+wave>=0.0.2

@@ -1,0 +1,85 @@
+
+╔═══════════════════════════════════════════════════════════╗
+║           GUIA DE INSTALAÇÃO - CHATBOT OFFLINE           ║
+╚═══════════════════════════════════════════════════════════╝
+
+PASSO 1: INSTALAR PYTHON
+────────────────────────────────────────────────────────────
+1. Acesse: https://www.python.org/downloads/
+2. Baixe Python 3.8 ou superior
+3. Durante instalação, MARQUE "Add Python to PATH"
+4. Conclua instalação
+
+Verificar: Abra CMD e digite: python --version
+
+
+PASSO 2: INSTALAR OLLAMA
+────────────────────────────────────────────────────────────
+1. Acesse: https://ollama.com/
+2. Baixe versão para Windows
+3. Execute instalador
+4. Após instalar, abra CMD e digite:
+   
+   ollama pull llama2
+
+   (Isso vai baixar o modelo de IA - pode demorar)
+
+Verificar: Digite: ollama --version
+
+
+PASSO 3: INSTALAR DEPENDÊNCIAS DO PROJETO
+────────────────────────────────────────────────────────────
+1. Abra CMD na pasta do projeto
+2. Digite:
+
+   pip install -r requirements.txt
+
+   (Primeira vez demora, pois baixa modelos)
+
+
+PASSO 4: EXECUTAR CHATBOT
+────────────────────────────────────────────────────────────
+No CMD, digite:
+
+python main.py
+
+
+OPCIONAL: CRIAR EXECUTÁVEL (.EXE)
+────────────────────────────────────────────────────────────
+1. Duplo-clique em: build_exe.bat
+2. Aguarde conclusão
+3. EXE estará em: dist\ChatbotOffline.exe
+
+
+PROBLEMAS?
+────────────────────────────────────────────────────────────
+1. "Ollama não está rodando"
+   → Solução: Em outro CMD, digite: ollama serve
+
+2. "Modelo não encontrado"
+   → Solução: Digite: ollama pull llama2
+
+3. "Microfone não funciona"
+   → Solução: Verifique permissões em:
+     Configurações → Privacidade → Microfone
+
+4. Outros problemas:
+   → Veja README.md seção "Solução de Problemas"
+
+
+REQUISITOS MÍNIMOS
+────────────────────────────────────────────────────────────
+- Windows 10 ou superior
+- 4 GB RAM (8 GB recomendado)
+- 5 GB espaço em disco
+- Microfone (para entrada de voz)
+- Alto-falantes (para saída de voz)
+
+
+SUPORTE
+────────────────────────────────────────────────────────────
+Consulte README.md para documentação completa.
+
+╔═══════════════════════════════════════════════════════════╗
+║              Boa sorte com seu chatbot! 🤖               ║
+╚═══════════════════════════════════════════════════════════╝

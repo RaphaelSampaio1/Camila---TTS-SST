@@ -1,0 +1,284 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                    CHATBOT OFFLINE - TTS/STT                         ║
+║                      RESUMO DO PROJETO                               ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+📋 DESCRIÇÃO
+────────────────────────────────────────────────────────────────────────
+Sistema de chatbot totalmente offline que permite interação por texto 
+e voz. Utiliza modelos locais de IA para garantir privacidade e 
+independência de internet após configuração inicial.
+
+
+🎯 FUNCIONALIDADES PRINCIPAIS
+────────────────────────────────────────────────────────────────────────
+✅ Conversação por texto em tempo real
+✅ Entrada de voz (Speech-to-Text) com Whisper
+✅ Saída de voz (Text-to-Speech) com pyttsx3
+✅ Interface gráfica intuitiva com Tkinter
+✅ Histórico de conversas na sessão
+✅ Detecção automática de silêncio
+✅ Totalmente offline (sem necessidade de internet)
+✅ Conversão para executável (.exe)
+
+
+🛠️ TECNOLOGIAS UTILIZADAS
+────────────────────────────────────────────────────────────────────────
+• Python 3.8+
+• Ollama (LLM Local - llama2, mistral, mixtral)
+• Faster-Whisper (Speech-to-Text offline)
+• pyttsx3 (Text-to-Speech multiplataforma)
+• Tkinter (Interface gráfica)
+• PyInstaller (Criação de executável)
+
+
+📁 ESTRUTURA DE ARQUIVOS
+────────────────────────────────────────────────────────────────────────
+
+📂 tts_stt_project/
+│
+├── 📄 main.py                      → Aplicação principal
+├── 📄 config.py                    → Configurações do sistema
+├── 📄 requirements.txt             → Dependências Python
+│
+├── 📂 modules/                     → Módulos do sistema
+│   ├── local_llm.py               → Integração com Ollama
+│   ├── speech_to_text.py          → Reconhecimento de voz
+│   ├── text_to_speech.py          → Síntese de voz
+│   └── gui.py                     → Interface gráfica
+│
+├── 📄 README.md                    → Documentação completa
+├── 📄 GUIA_RAPIDO.md              → Guia rápido de uso
+├── 📄 INSTALACAO.txt              → Passo a passo de instalação
+│
+├── 📄 setup.bat                    → Script de configuração inicial
+├── 📄 run.bat                      → Executar o chatbot
+├── 📄 build_exe.bat               → Criar executável
+├── 📄 test_modules.py             → Testar todos os módulos
+│
+└── 📄 .gitignore                   → Arquivos ignorados pelo Git
+
+
+🔧 MÓDULOS E RESPONSABILIDADES
+────────────────────────────────────────────────────────────────────────
+
+1. local_llm.py
+   • Comunicação com Ollama
+   • Gerenciamento de histórico de conversas
+   • Controle de contexto e temperatura
+   • Verificação de conexão
+
+2. speech_to_text.py
+   • Gravação de áudio do microfone
+   • Transcrição com Whisper
+   • Detecção automática de silêncio
+   • Processamento de áudio em tempo real
+
+3. text_to_speech.py
+   • Síntese de voz com pyttsx3
+   • Seleção de vozes disponíveis
+   • Controle de velocidade e volume
+   • Limpeza de texto para melhor pronúncia
+
+4. gui.py
+   • Interface gráfica com Tkinter
+   • Área de chat com histórico
+   • Botões de controle (Falar, Parar, Enviar)
+   • Indicadores de status
+   • Gerenciamento de threads
+
+
+⚙️ ARQUIVOS DE CONFIGURAÇÃO
+────────────────────────────────────────────────────────────────────────
+
+config.py - Personalize facilmente:
+  • Modelo do Ollama (llama2, mistral, mixtral)
+  • Tamanho do modelo Whisper (tiny, base, small, medium, large)
+  • Velocidade da fala
+  • Volume de áudio
+  • Tema da interface
+  • Idioma do reconhecimento
+  • Histórico de mensagens
+
+
+📊 REQUISITOS DE SISTEMA
+────────────────────────────────────────────────────────────────────────
+
+MÍNIMO:
+  • Windows 10
+  • 4 GB RAM
+  • 5 GB espaço em disco
+  • Processador dual-core 2.0 GHz
+
+RECOMENDADO:
+  • Windows 11
+  • 8 GB RAM ou mais
+  • 10 GB espaço em disco (SSD)
+  • Processador quad-core 2.5 GHz+
+  • GPU NVIDIA (opcional, para acelerar Whisper)
+
+
+🚀 INÍCIO RÁPIDO
+────────────────────────────────────────────────────────────────────────
+
+1. Instalar Python 3.8+: https://www.python.org/downloads/
+2. Instalar Ollama: https://ollama.com/
+3. Baixar modelo: ollama pull llama2
+4. Executar: setup.bat (configura ambiente)
+5. Iniciar: run.bat (executa o chatbot)
+
+
+📦 CRIAR EXECUTÁVEL
+────────────────────────────────────────────────────────────────────────
+
+Método 1 (Automático):
+  • Duplo-clique em: build_exe.bat
+  • EXE estará em: dist/ChatbotOffline.exe
+
+Método 2 (Manual):
+  • pip install pyinstaller
+  • pyinstaller --onefile --windowed main.py
+
+
+🔍 TESTANDO O SISTEMA
+────────────────────────────────────────────────────────────────────────
+
+Execute: python test_modules.py
+
+Este script verifica:
+  ✓ Todas as importações
+  ✓ Conexão com Ollama
+  ✓ Funcionamento do TTS
+  ✓ Carregamento do Whisper
+  ✓ Dependências instaladas
+
+
+📚 DOCUMENTAÇÃO
+────────────────────────────────────────────────────────────────────────
+
+• README.md          → Guia completo e detalhado
+• GUIA_RAPIDO.md     → Início rápido (5 minutos)
+• INSTALACAO.txt     → Passo a passo visual
+• Este arquivo       → Visão geral do projeto
+
+
+🐛 SOLUÇÃO DE PROBLEMAS COMUNS
+────────────────────────────────────────────────────────────────────────
+
+1. "Ollama não está rodando"
+   → ollama serve (em outro terminal)
+
+2. "Modelo não encontrado"
+   → ollama pull llama2
+
+3. "Microfone não funciona"
+   → Verifique permissões do Windows
+
+4. "Voz TTS em inglês"
+   → Instale pacote de voz PT-BR no Windows
+
+5. "Whisper demorando muito"
+   → Use modelo menor (tiny ou base) em config.py
+
+Mais detalhes: README.md seção "Solução de Problemas"
+
+
+🔐 PRIVACIDADE E SEGURANÇA
+────────────────────────────────────────────────────────────────────────
+
+✅ Totalmente offline - nenhum dado enviado para servidores
+✅ Processamento local - tudo roda na sua máquina
+✅ Sem telemetria ou rastreamento
+✅ Código aberto - você pode auditar tudo
+
+
+⚡ PERFORMANCE
+────────────────────────────────────────────────────────────────────────
+
+Modelo Whisper:
+  • tiny:   ~1-2s transcrição (menos preciso)
+  • base:   ~2-4s transcrição (bom equilíbrio) ✅ RECOMENDADO
+  • small:  ~5-8s transcrição (mais preciso)
+  • medium: ~10-15s transcrição (muito preciso)
+  • large:  ~20-30s transcrição (máxima precisão)
+
+Modelo LLM (Ollama):
+  • llama2:  Bom equilíbrio (3.8 GB)
+  • mistral: Rápido e eficiente (4.1 GB)
+  • mixtral: Mais avançado, requer mais RAM (26 GB)
+
+Resposta TTS: Instantânea
+
+
+🎨 PERSONALIZAÇÃO
+────────────────────────────────────────────────────────────────────────
+
+Fácil customização via config.py:
+  • Cores da interface
+  • Personalidade do bot (system prompt)
+  • Velocidade e tom de voz
+  • Modelos de IA
+  • Idioma de reconhecimento
+
+
+🔄 CONTROLE DE VERSÃO
+────────────────────────────────────────────────────────────────────────
+
+Git inicializado ✅
+  • git log - Ver histórico de commits
+  • git status - Ver alterações
+  • git diff - Ver diferenças
+
+
+📞 SUPORTE
+────────────────────────────────────────────────────────────────────────
+
+Para dúvidas:
+  1. Consulte README.md
+  2. Execute test_modules.py para diagnóstico
+  3. Verifique logs de erro no console
+
+
+💡 PRÓXIMOS PASSOS SUGERIDOS
+────────────────────────────────────────────────────────────────────────
+
+□ Experimentar diferentes modelos do Ollama
+□ Ajustar configurações de voz no config.py
+□ Testar com modelo Whisper maior para mais precisão
+□ Personalizar system prompt do bot
+□ Criar atalho para run.bat na área de trabalho
+□ Criar executável e testar em outro computador
+
+
+🎯 CASOS DE USO
+────────────────────────────────────────────────────────────────────────
+
+✓ Assistente pessoal offline
+✓ Ferramenta de acessibilidade
+✓ Aprendizado de IA e NLP
+✓ Prototipagem de sistemas conversacionais
+✓ Ambiente de desenvolvimento sem conexão
+✓ Sistemas com requisitos de privacidade
+
+
+📊 ESTATÍSTICAS DO PROJETO
+────────────────────────────────────────────────────────────────────────
+
+Arquivos Python: 7
+Linhas de código: ~2000+
+Módulos: 4 principais
+Scripts auxiliares: 5
+Documentação: 4 arquivos
+Configurável: 100%
+Offline: 100%
+
+
+╔═══════════════════════════════════════════════════════════════════════╗
+║                   PROJETO PRONTO PARA USO! 🚀                        ║
+║                                                                       ║
+║          Execute: python main.py ou duplo-clique em run.bat          ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+Desenvolvido com ❤️ usando Python
+Versão: 1.0
+Data: 2025
